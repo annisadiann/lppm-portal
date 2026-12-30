@@ -1,0 +1,532 @@
+/* ==========================================================================
+   AD02 — Proposal Masuk (Scoped Styles, Reusing Repo Design Tokens)
+   ========================================================================== */
+
+.pm-toolbar {
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--gray-100);
+  border-top-left-radius: var(--radius-xl);
+  border-top-right-radius: var(--radius-xl);
+}
+
+.pm-search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 340px;
+}
+
+.pm-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-500);
+  pointer-events: none;
+}
+
+.pm-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 36px;
+  border: 1.5px solid var(--gray-400);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  font-size: 13px;
+  color: var(--blue-800);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pm-search-input::placeholder {
+  color: var(--gray-500);
+}
+
+.pm-search-input:focus {
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px var(--primary-50);
+}
+
+.pm-filters-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pm-filters-right .custom-select-trigger,
+.pm-filters-right .pm-adv-btn {
+  border: 1.5px solid var(--gray-400);
+}
+
+.table-card:has(.pm-toolbar) {
+  border: 1.5px solid var(--gray-300);
+}
+
+.pm-filters-right .custom-select-menu {
+  width: max-content;
+  min-width: 100%;
+  right: auto;
+}
+
+.pm-filters-right .custom-select-option {
+  white-space: nowrap;
+}
+
+.pm-adv-wrap {
+  position: relative;
+}
+
+.pm-adv-btn {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pm-adv-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 264px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-toast);
+  padding: 16px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeDown 0.14s ease;
+}
+
+.pm-adv-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue-800);
+}
+
+.pm-adv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pm-adv-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray-700);
+}
+
+.pm-adv-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--gray-100);
+}
+
+.pm-table thead tr {
+  background-color: #fafbfc;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.pm-table th {
+  color: var(--gray-700);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.pm-title-top {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--blue-800);
+  line-height: 1.4;
+}
+
+.pm-title-sub {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gray-700);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.pm-status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pm-status-pill.is-unassigned {
+  background-color: var(--red-50);
+  color: var(--red-700);
+}
+
+.pm-status-pill.is-assigned {
+  background-color: var(--green-50);
+  color: var(--green-700);
+}
+
+.pm-reviewer-empty {
+  color: var(--gray-600);
+  font-size: 13.5px;
+}
+
+.pm-reviewer-name {
+  color: var(--blue-800);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.pm-btn-assign {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Empty state matching AD02 Figma screenshot */
+.pm-empty-wrap {
+  padding: 64px 24px 72px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pm-empty-box {
+  width: 100%;
+  max-width: 480px;
+  padding: 44px 32px;
+  border-radius: var(--radius-xl);
+  background-color: var(--gray-50);
+  border: 1px solid var(--gray-100);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.pm-empty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background-color: var(--gray-100);
+  color: var(--blue-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.pm-empty-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--blue-800);
+  margin-bottom: 6px;
+}
+
+.pm-empty-desc {
+  font-size: 13.5px;
+  color: var(--gray-700);
+  line-height: 1.5;
+  max-width: 340px;
+}
+
+/* Modals (Pilih Reviewer & Konfirmasi) */
+.pm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(13, 17, 25, 0.5);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 60;
+}
+
+.pm-modal-card {
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 24px 48px rgba(13, 17, 25, 0.24);
+  padding: 22px 24px 24px;
+  animation: fadeDown 0.16s ease;
+}
+
+.pm-modal-card.is-picker {
+  max-width: 640px;
+}
+
+.pm-modal-card.is-confirm {
+  max-width: 440px;
+}
+
+.pm-picker-sub {
+  font-size: 13px;
+  color: var(--gray-700);
+  margin-top: 4px;
+}
+
+.pm-picker-sub strong {
+  color: var(--blue-800);
+}
+
+.pm-rev-table-wrap {
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.pm-rev-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.pm-rev-table thead tr {
+  background-color: var(--primary-50);
+  border-bottom: 1px solid var(--primary-100);
+}
+
+.pm-rev-table th {
+  padding: 12px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--primary-800);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.pm-rev-table th:first-child {
+  text-align: left;
+}
+
+.pm-rev-table tbody tr {
+  border-bottom: 1px solid var(--gray-100);
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.pm-rev-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.pm-rev-table tbody tr:hover {
+  background-color: var(--gray-50);
+}
+
+.pm-rev-table tbody tr.is-selected {
+  background-color: #f4f7fd;
+  box-shadow: inset 3px 0 0 var(--primary-800);
+}
+
+.pm-rev-table td {
+  padding: 13px 14px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.pm-rev-table td:first-child {
+  text-align: left;
+}
+
+.pm-count-pill {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.pm-count-pill.is-pending {
+  color: var(--primary-800);
+}
+
+.pm-count-pill.is-done {
+  color: var(--green-700);
+}
+
+.pm-rev-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gray-400);
+  background-color: var(--bg-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.pm-rev-radio.is-selected {
+  border-color: var(--primary-800);
+  background-color: var(--primary-800);
+}
+
+.pm-rev-radio::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--white-50);
+  transform: scale(0);
+  transition: transform 0.12s ease;
+}
+
+.pm-rev-radio.is-selected::after {
+  transform: scale(1);
+}
+
+.pm-picker-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.pm-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--gray-100);
+  margin-bottom: 16px;
+}
+
+.pm-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pm-modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--blue-800);
+}
+
+.pm-modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gray-200);
+  background-color: var(--bg-surface);
+  color: var(--gray-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pm-modal-close:hover {
+  background-color: var(--gray-50);
+  color: var(--blue-800);
+}
+
+.pm-modal-subtitle {
+  font-size: 13.5px;
+  color: var(--gray-700);
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.pm-modal-subtitle strong {
+  color: var(--blue-800);
+}
+
+.pm-reviewer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  margin-bottom: 18px;
+}
+
+.pm-reviewer-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pm-reviewer-option:hover {
+  border-color: var(--primary-300);
+  background-color: var(--primary-50);
+}
+
+.pm-reviewer-option.is-selected {
+  border-color: var(--primary-700);
+  background-color: var(--primary-50);
+  box-shadow: 0 0 0 1px var(--primary-700);
+}
+
+.pm-reviewer-option-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--blue-800);
+}
+
+.pm-reviewer-option-field {
+  font-size: 12px;
+  color: var(--gray-700);
+  margin-top: 2px;
+}
+
+.pm-reviewer-load {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray-700);
+  background-color: var(--gray-100);
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.pm-confirm-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--blue-700);
+  margin-bottom: 20px;
+}
+
+.pm-confirm-text strong {
+  color: var(--blue-800);
+  font-weight: 700;
+}
+
+.pm-modal-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.pm-modal-actions .btn {
+  flex: 1;
+  height: 40px;
+}

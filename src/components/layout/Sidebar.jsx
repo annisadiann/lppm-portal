@@ -12,7 +12,15 @@ import {
 const NAV_ITEMS = [
   { id: 'gelombang', label: 'Gelombang Pengajuan', icon: CalendarDays },
   { id: 'proposal', label: 'Proposal Masuk', icon: Inbox },
-  { id: 'review', label: 'Review & Penilaian', icon: MessageSquareText },
+  {
+    id: 'review',
+    label: 'Review & Penilaian',
+    icon: MessageSquareText,
+    children: [
+      { id: 'review-proposal', label: 'Hasil Review Proposal' },
+      { id: 'review-penelitian', label: 'Hasil Review Penelitian' },
+    ],
+  },
   { id: 'penelitian', label: 'Daftar Penelitian', icon: FlaskConical },
   {
     id: 'rubrik',
@@ -36,6 +44,7 @@ const NAV_ITEMS = [
 
 export function Sidebar({ activeMenu, onSelectMenu }) {
   const [expanded, setExpanded] = useState({
+    review: false,
     rubrik: false,
     laporan: false,
   });
