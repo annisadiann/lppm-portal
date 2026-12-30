@@ -355,6 +355,15 @@
   background-color: var(--primary-50);
 }
 
+.hrp-decision-opt.is-selected .hr-radio-dot {
+  border-color: var(--primary-800);
+  background-color: var(--primary-800);
+}
+
+.hrp-decision-opt.is-selected .hr-radio-dot::after {
+  transform: scale(1);
+}
+
 .hrp-decision-opt.is-disabled {
   background-color: var(--gray-50);
   opacity: 0.65;
