@@ -182,10 +182,6 @@ export function DaftarPenelitianPage({ onNotify }) {
 
   return (
     <div className="page-container">
-      <nav className="breadcrumb" aria-label="Breadcrumb">
-        <span className="breadcrumb-current">Daftar Penelitian</span>
-      </nav>
-
       <div className="page-header-row" style={{ marginBottom: 18 }}>
         <div>
           <h1 className="page-title">Daftar Penelitian</h1>

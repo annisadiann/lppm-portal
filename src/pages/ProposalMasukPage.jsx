@@ -149,10 +149,6 @@ export function ProposalMasukPage({ onNotify }) {
 
   return (
     <div className="page-container">
-      <nav className="breadcrumb" aria-label="Breadcrumb">
-        <span className="breadcrumb-current">Proposal Masuk</span>
-      </nav>
-
       <div className="page-header-row" style={{ marginBottom: 18 }}>
         <div>
           <h1 className="page-title">Proposal Masuk</h1>
