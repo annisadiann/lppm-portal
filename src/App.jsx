@@ -14,6 +14,10 @@ import { RubrikListPage } from './pages/RubrikListPage';
 import { RubrikFormPage } from './pages/RubrikFormPage';
 import { RingkasanProposalPage } from './pages/RingkasanProposalPage';
 import { RingkasanDanaPage } from './pages/RingkasanDanaPage';
+import { ProposalMasukPage } from './pages/ProposalMasukPage';
+import { DaftarPenelitianPage } from './pages/DaftarPenelitianPage';
+import { HasilReviewPage } from './pages/HasilReviewPage';
+import { HasilReviewProposalPage } from './pages/HasilReviewProposalPage';
 import { StyleGuideModal } from './components/StyleGuideModal';
 import { Toast } from './components/ui/Toast';
 import { Button } from './components/ui/Primitives';
@@ -242,6 +246,22 @@ export default function App() {
           }}
         />
       );
+    }
+
+    if (activeMenu === 'proposal') {
+      return <ProposalMasukPage onNotify={showToast} />;
+    }
+
+    if (activeMenu === 'review-proposal') {
+      return <HasilReviewProposalPage onNotify={showToast} />;
+    }
+
+    if (activeMenu === 'review' || activeMenu === 'review-penelitian') {
+      return <HasilReviewPage onNotify={showToast} />;
+    }
+
+    if (activeMenu === 'penelitian') {
+      return <DaftarPenelitianPage onNotify={showToast} />;
     }
 
     if (activeMenu === 'laporan-proposal') {

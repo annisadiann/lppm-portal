@@ -1,0 +1,684 @@
+/* ==========================================================================
+   Hasil Review Penelitian & Penetapan Status Akhir (Admin)
+   ========================================================================== */
+
+.hr-toolbar {
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--gray-100);
+  border-top-left-radius: var(--radius-xl);
+  border-top-right-radius: var(--radius-xl);
+}
+
+.hr-search-wrap {
+  position: relative;
+  flex: 1 1 240px;
+  max-width: 300px;
+}
+
+.hr-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-500);
+  pointer-events: none;
+}
+
+.hr-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 36px;
+  border: 1.5px solid var(--gray-400);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  font-size: 13px;
+  color: var(--blue-800);
+  outline: none;
+}
+
+.hr-search-input::placeholder {
+  color: var(--gray-500);
+}
+
+.hr-search-input:focus {
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px var(--primary-50);
+}
+
+.hr-filters-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hr-filters-right .custom-select-trigger,
+.hr-filters-right .hr-adv-wrap .btn {
+  border: 1.5px solid var(--gray-400);
+}
+
+.table-card:has(.hr-toolbar) {
+  border: 1.5px solid var(--gray-300);
+}
+
+.hr-filters-right .custom-select-menu {
+  width: max-content;
+  min-width: 100%;
+  right: auto;
+}
+
+.hr-filters-right .custom-select-option {
+  white-space: nowrap;
+}
+
+.hr-adv-wrap {
+  position: relative;
+}
+
+.hr-adv-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 260px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-toast);
+  padding: 16px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeDown 0.14s ease;
+}
+
+.hr-table thead tr {
+  background-color: #fafbfc;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.hr-table th {
+  color: var(--gray-700);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.hr-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--blue-800);
+  line-height: 1.35;
+}
+
+.hr-dosen {
+  font-size: 12.5px;
+  color: var(--gray-700);
+  margin-top: 2px;
+}
+
+.hr-score-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hr-score-pill.is-high {
+  background-color: var(--green-50);
+  color: var(--green-700);
+}
+
+.hr-score-pill.is-low {
+  background-color: var(--red-50);
+  color: var(--red-700);
+}
+
+.hr-status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hr-status-pill.is-waiting,
+.hr-status-pill.is-incomplete {
+  background-color: var(--yellow-50);
+  color: var(--yellow-800);
+}
+
+.hr-status-pill.is-done {
+  background-color: var(--green-50);
+  color: var(--green-700);
+}
+
+.hr-status-pill.is-failed {
+  background-color: var(--red-50);
+  color: var(--red-700);
+}
+
+.hr-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gray-200);
+  background-color: var(--bg-surface);
+  color: var(--blue-800);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hr-dl-btn:hover {
+  background-color: var(--primary-50);
+  border-color: var(--primary-200);
+  color: var(--primary-800);
+}
+
+.hr-dl-btn:disabled {
+  color: var(--gray-500);
+  background-color: var(--gray-50);
+  border-color: var(--gray-100);
+  cursor: not-allowed;
+}
+
+/* Detail View — Penetapan Status Akhir Penelitian */
+.hr-detail-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.hr-back-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--primary-200);
+  background-color: var(--primary-50);
+  color: var(--primary-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.hr-back-btn:hover {
+  background-color: var(--primary-100);
+  border-color: var(--primary-300);
+}
+
+.hr-back-btn:hover {
+  background-color: var(--gray-50);
+  border-color: var(--gray-300);
+}
+
+.hr-summary-card {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, #f4f7ff 100%);
+  border: 1px solid var(--primary-200);
+  border-left: 4px solid var(--primary-800);
+  border-radius: var(--radius-xl);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.hr-section-micro {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--blue-400);
+  margin-bottom: 6px;
+}
+
+.hr-summary-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--blue-800);
+  margin-bottom: 10px;
+}
+
+.hr-summary-meta {
+  font-size: 13px;
+  color: var(--gray-700);
+  padding-top: 10px;
+  border-top: 1px solid var(--gray-100);
+}
+
+.hr-summary-meta strong {
+  color: var(--blue-800);
+  font-weight: 600;
+}
+
+.hr-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.hr-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-xl);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+
+.hr-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(180deg, #f5f8ff 0%, #fafbff 100%);
+  margin: -20px -22px 16px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--primary-100);
+  border-top-left-radius: calc(var(--radius-xl) - 1px);
+  border-top-right-radius: calc(var(--radius-xl) - 1px);
+}
+
+.hr-card-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.hr-card-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--blue-800);
+}
+
+.hr-card-sub {
+  font-size: 12px;
+  color: var(--gray-600);
+  margin-top: 2px;
+}
+
+.hr-count-chip {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--primary-800);
+  background-color: var(--primary-50);
+  border: 1px solid var(--primary-200);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.hr-verify-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--blue-800);
+}
+
+.hr-verify-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.hr-verify-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hr-verify-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hr-verify-badge.is-ok {
+  background-color: var(--green-50);
+  border: 1px solid var(--green-200);
+  color: var(--green-700);
+}
+
+.hr-verify-badge.is-missing {
+  background-color: var(--red-50);
+  border: 1px solid var(--red-200);
+  color: var(--red-700);
+}
+
+.hr-verify-badge.is-warn {
+  background-color: var(--yellow-50);
+  border: 1px solid var(--yellow-200);
+  color: var(--yellow-800);
+}
+
+.hr-score-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border: 1px solid var(--primary-200);
+  border-radius: var(--radius-md);
+  background-color: var(--primary-50);
+  margin-bottom: 14px;
+}
+
+.hr-score-box-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--primary-900);
+}
+
+.hr-score-box-val {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary-800);
+}
+
+.hr-reviewer-note-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-200);
+  border-left: 3px solid var(--primary-400);
+  background-color: #f8fafc;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--blue-700);
+}
+
+.hr-decision-helper {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--gray-700);
+  margin-bottom: 12px;
+}
+
+.hr-radio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.hr-radio-card {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gray-300);
+  background-color: var(--bg-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hr-radio-card:hover:not(.is-disabled):not(.is-selected) {
+  border-color: var(--primary-300);
+  background-color: #fafcff;
+}
+
+.hr-radio-card.is-selected {
+  border: 1.5px solid var(--primary-800);
+  background-color: var(--primary-50);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.08);
+}
+
+.hr-radio-card.is-disabled {
+  background-color: var(--gray-50);
+  border-color: var(--gray-200);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.hr-radio-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gray-400);
+  margin-top: 2px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-surface);
+}
+
+.hr-radio-card.is-selected .hr-radio-dot {
+  border-color: var(--primary-800);
+  background-color: var(--primary-800);
+}
+
+.hr-radio-dot::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--white-50);
+  transform: scale(0);
+}
+
+.hr-radio-card.is-selected .hr-radio-dot::after {
+  transform: scale(1);
+}
+
+.hr-radio-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--blue-800);
+}
+
+.hr-radio-desc {
+  font-size: 12px;
+  color: var(--gray-700);
+  margin-top: 2px;
+}
+
+.hr-note-textarea {
+  width: 100%;
+  min-height: 78px;
+  padding: 10px 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+  background-color: #fbfcfd;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--blue-800);
+  resize: vertical;
+  outline: none;
+  margin-bottom: 16px;
+}
+
+.hr-note-textarea:focus {
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px var(--primary-50);
+}
+
+.hr-decision-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Modal Konfirmasi Status Penelitian */
+.hr-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(13, 17, 25, 0.5);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 60;
+}
+
+.hr-modal-card {
+  width: 100%;
+  max-width: 430px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 24px 48px rgba(13, 17, 25, 0.24);
+  padding: 20px 24px 22px;
+  animation: fadeDown 0.16s ease;
+}
+
+.hr-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.hr-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hr-modal-icon-box {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background-color: var(--primary-50);
+  border: 1px solid var(--primary-200);
+  color: var(--primary-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hr-modal-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--blue-800);
+}
+
+.hr-modal-close {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gray-200);
+  background: var(--bg-surface);
+  color: var(--gray-700);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hr-modal-close:hover {
+  background: var(--gray-50);
+  color: var(--blue-800);
+}
+
+.hr-modal-summary {
+  border: 1px solid var(--gray-200);
+  border-left: 4px solid var(--gray-400);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  margin: 14px 0 18px;
+  background-color: var(--gray-50);
+}
+
+.hr-modal-summary.is-done {
+  background-color: var(--green-50);
+  border-color: var(--green-200);
+  border-left-color: var(--green-600);
+}
+
+.hr-modal-summary.is-incomplete {
+  background-color: var(--yellow-50);
+  border-color: var(--yellow-300);
+  border-left-color: var(--yellow-600);
+}
+
+.hr-modal-summary.is-failed {
+  background-color: var(--red-50);
+  border-color: var(--red-200);
+  border-left-color: var(--red-600);
+}
+
+.hr-modal-summary-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blue-500);
+}
+
+.hr-modal-status-text {
+  font-size: 14.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 4px 0 8px;
+}
+
+.hr-modal-status-text.is-done {
+  color: var(--green-700);
+}
+
+.hr-modal-status-text.is-incomplete {
+  color: var(--yellow-800);
+}
+
+.hr-modal-status-text.is-failed {
+  color: var(--red-700);
+}
+
+.hr-modal-code {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--blue-700);
+  padding-top: 8px;
+  border-top: 1px solid rgba(13, 17, 25, 0.08);
+}
+
+.hr-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.hr-modal-actions .btn {
+  min-width: 84px;
+}
+
+@media (max-width: 960px) {
+  .hr-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
